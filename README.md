@@ -1,36 +1,32 @@
 <img src="nullmalloc-banner.svg" alt="Sami aka NullMalloc: 42 Nice student, CompTIA Security+, pentester in training" width="100%"/>
 
-Hey, I'm Sami 👋
+I want to break systems for a living. So first, I'm learning how they're built, one `malloc` at a time.
 
-I'm a student at 42 Nice, where I write C all day with no libraries and no shortcuts.
-My goal is to become a pentester. I already have my CompTIA Security+ and I studied the CCNA,
-so I know the theory. At 42, I'm learning how things really work underneath, because I don't think
-you can hack something properly if you don't understand how it was built.
-
-My username comes from the one bug I check for the most: `malloc` returning `NULL`.
+The name? It's the bug I check for the most: `malloc` returning `NULL`.
 
 ```gdb
 (gdb) bt
-#0  ft_printf (const char *fmt, ...)  at 42/rank1.c
-#1  libft (score=100, functions=43)   at 42/rank0.c
-#2  piscine (status=ADMITTED)         at 42/nice.c
-#3  main (int argc, char **argv)      at sami.c
+#0  get_next_line (int fd)                      at 42/rank1.c    <- running
+#1  ft_printf (score=100, live_mod="octal")     at 42/rank1.c
+#2  libft (score=100, functions=43)             at 42/rank0.c
+#3  piscine (status=ADMITTED)                   at 42/nice.c
+#4  main (int argc, char **argv)                at sami.c
 (gdb) info certs
 CompTIA Security+    CERTIFIED
 (gdb) continue
 next: PJPT -> CPTS (Hack The Box) -> OSCP
 ```
 
-### rules I code by
+| Project | What it is | Score |
+|---|---|---|
+| [libft](https://github.com/NullMalloc/libft) | 43 libc functions rewritten from scratch | ✅ 100 |
+| [ft_printf](https://github.com/NullMalloc/ft_printf) | `printf` from scratch: variadic args, recursion, raw `write` | ✅ 100 |
+| get_next_line | reading a file line by line, with a `static` buffer | 🔨 in progress |
 
-- Every `malloc` gets a `NULL` check. Every single one.
-- Every allocation has an owner, and every owner frees it. If one `malloc` fails, everything before it gets freed too.
-- `-Wall -Wextra -Werror -fsanitize=address`, or it didn't happen.
-- I trace my code by hand before I trust it.
-- If I can't explain it, it's not done.
+[Security+ (verify)](https://cp.certmetrics.com/comptia/en/public/verify/credential/b4fd7baed9d5474e8b6815ba6344bdc2) · [TryHackMe](https://tryhackme.com/p/NULLMALLOC)
 
-### proof, not promises
-
-[Security+ (verify)](https://cp.certmetrics.com/comptia/en/public/verify/credential/b4fd7baed9d5474e8b6815ba6344bdc2) · [libft](https://github.com/NullMalloc/libft) ·  [TryHackMe](https://tryhackme.com/p/NULLMALLOC)
-
-<sub>No memory was leaked in the making of this profile.</sub>
+```
+==42== HEAP SUMMARY:
+==42==     in use at exit: 0 bytes in 0 blocks
+==42== All heap blocks were freed -- no leaks are possible
+```
